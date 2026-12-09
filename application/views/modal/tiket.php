@@ -173,6 +173,52 @@
 </div>
 
 <script type="text/javascript">
+
+	var accName = 'kedirihalfmarathon';
+	var qName = 'registrations';
+
+	function getCookie(cname) {
+		let name = cname + "=";
+		let decodedCookie = decodeURIComponent(document.cookie);
+		let ca = decodedCookie.split(';');
+		for(let i = 0; i <ca.length; i++) {
+			let c = ca[i];
+			while (c.charAt(0) == ' ') { c = c.substring(1); }
+			if (c.indexOf(name) == 0) { return c.substring(name.length, c.length); }
+		}
+		return "";
+	}
+	var cName = "QueueFair-Pass-"+qName;
+
+	function clearAtQF() {
+		var oldVal = getCookie(cName);
+		if (oldVal !== "") {
+			document.cookie = cName+"=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+			let el = document.createElement('img');
+			el.setAttribute('width',1);
+			el.setAttribute('height',1);
+			el.style.opacity=0;
+			el.setAttribute('src','https://'+accName+'.queue-fair.net/clear/'
+				+qName+'?val='+encodeURIComponent(oldVal));
+			el.style.display="none";
+			document.body.appendChild(el);
+		}
+
+		// If using the Client-Side JavaScript Adapter, clear its saved pass too.
+		if(sa('localStorage')) {
+			localStorage.removeItem(cName);
+			localStorage.removeItem('QFEXP'+cName);
+		}
+	}
+
+	function sa(type) { var s; try {
+		s = window[type]; var x = '__storage_test__';
+		s.setItem(x, x); s.removeItem(x); return true; } catch(e) {
+		return e instanceof DOMException && (e.code === 22 || e.code === 1014
+		|| e.name === 'QuotaExceededError'
+		|| e.name === 'NS_ERROR_DOM_QUOTA_REACHED') && (s && s.length !== 0); }
+	}
+
 	$('#pay').click(function(event) {
 		event.preventDefault();
 		$('body').loading();
@@ -192,6 +238,9 @@
           data: {result_data, status},
         })
         .done(function(dataPembayaran) {
+          if (dataPembayaran.type === 'success') {
+            clearAtQF();
+          }
           Swal.fire({
             title: dataPembayaran.heading,
             html: dataPembayaran.message,
