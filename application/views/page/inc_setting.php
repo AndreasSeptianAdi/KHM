@@ -70,7 +70,7 @@
 	            				data-bs-toggle="modal" 
 						          data-modalsize="modal-xs"
 						          data-title="Ubah informasi di bawah beranda" 
-						          data-href="<?=base_url('adminmodal/ubah_option?opt_name=informasi')?>" 
+						          data-href="<?=base_url('adminmodal/ubah_option_text?opt_name=informasi')?>" 
 						          class="btn btn-sm btn-info ml-1" 
 						          data-bs-target="#ajax-modal">
 						          	<i class="ti ti-pencil"></i> EDIT</button></td>
