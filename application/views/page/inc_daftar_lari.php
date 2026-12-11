@@ -23,15 +23,15 @@
   $text = '';
   if ($the_cat->kategori_kuota < 1){
     $through = false;
-    redirect('https://register.kedirihalfmarathon.com/page/','refresh');
+    redirect(base_url('page'),'refresh');
   }
   if (date('Y-m-d H:i:s') >= $the_cat->kategori_dateexp ){
     $through = false;
-    redirect('https://register.kedirihalfmarathon.com/page/','refresh');
+    redirect(base_url('page'),'refresh');
   }
   if (date('Y-m-d H:i:s') <= $the_cat->kategori_datestart ){
     $through = false;
-    redirect('https://register.kedirihalfmarathon.com/page/','refresh');
+    redirect(base_url('page'),'refresh');
   }
   $kategori_kat = get_kategori($get_kat);
 
@@ -39,7 +39,7 @@
   if ((date('Y-m-d H:i') >= date('Y-m-d H:i', strtotime(option('reg_umum')))) && (date('Y-m-d H:i') <= date('Y-m-d H:i', strtotime(option('reg_umum_close'))) )) {
     if ((date('Y-m-d H:i') >= date('Y-m-d H:i', strtotime(option('reg_khusus')))) && (date('Y-m-d H:i') <= date('Y-m-d H:i', strtotime(option('reg_khusus_close'))) )) {
       if ((get('group_add') != 'true') && (get('edit_group') != 'true')){
-        redirect('https://register.kedirihalfmarathon.com/page/','refresh');
+        redirect(base_url('page'),'refresh');
       }
     }
   }
