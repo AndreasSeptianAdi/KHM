@@ -396,13 +396,15 @@
               <div class="form-floating mb-3 show_kaos" style="display:<?=($kat->kategori_kaosfinish == 'T')? 'block' : 'none'?>">
                 <select type="date" name="kaosfinish" class="form-control" id="tb-kaosfinish" placeholder="">
                   <option selected disabled>PILIH</option>
+                  <option <?=($kat->pelari_kaosfinish == 'XXS')? 'selected' : ''?> value="XXS">XXS</option>
+                  <option <?=($kat->pelari_kaosfinish == 'XS')? 'selected' : ''?> value="XS">XS</option>
                   <option <?=($kat->pelari_kaosfinish == 'S')? 'selected' : ''?> value="S">S</option>
                   <option <?=($kat->pelari_kaosfinish == 'M')? 'selected' : ''?> value="M">M</option>
                   <option <?=($kat->pelari_kaosfinish == 'L')? 'selected' : ''?> value="L">L</option>
                   <option <?=($kat->pelari_kaosfinish == 'XL')? 'selected' : ''?> value="XL">XL</option>
                   <option <?=($kat->pelari_kaosfinish == 'XXL')? 'selected' : ''?> value="XXL">XXL</option>
                 </select>
-                <label for="tb-kaosfinish">Finisher Jacket</label>
+                <label for="tb-kaosfinish">Finisher Tee</label>
 
                 <button type="button" 
                   data-bs-toggle="modal" 

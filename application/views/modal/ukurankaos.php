@@ -1,1 +1,1 @@
-<img src="<?=base_url('assets/images/kaos KHM26.jpeg')?>" class="mt-3" width="100%">
+<img src="<?=base_url('assets/images/size_chart.jpeg')?>" class="mt-3" width="100%">
