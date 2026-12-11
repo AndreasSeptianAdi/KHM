@@ -249,7 +249,7 @@ class Payment extends CI_Controller {
         $custom_expiry = array(
             'start_time' => date("Y-m-d H:i:s O",$time),
             'unit' => 'minutes', 
-            'duration'  => 15
+            'duration'  => 10
         );
         
         $transaction_data = array(
@@ -317,7 +317,7 @@ class Payment extends CI_Controller {
         $custom_expiry = array(
             'start_time' => date("Y-m-d H:i:s O",$time),
             'unit' => 'minutes', 
-            'duration'  => 30
+            'duration'  => 10
         );
         
         $transaction_data = array(
