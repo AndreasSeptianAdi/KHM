@@ -172,9 +172,9 @@ class Usermodel extends CI_Model {
 
 			// cek redirect
 			if (userdata()->pelari_group != null){
-				$redirect = 'page/daftar';
+				$redirect = 'page/';
 			}else{
-				$redirect = 'page/daftar';
+				$redirect = 'page/';
 			}
 
 			$return['type'] = 'success';
