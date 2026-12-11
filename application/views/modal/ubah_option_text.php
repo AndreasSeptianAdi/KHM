@@ -17,6 +17,11 @@
 		</select>
 		<label for="tb-ovalue">Status</label>
 	  <?php
+		}if (get('opt_name') != 'informasi'){
+			?>
+			<input type="text" class="form-control" name="ovalue" id="tb-ovalue" value='<?=htmlspecialchars(option(get('opt_name')))?>'/>
+			<label for="tb-ovalue">Informasi</label>
+			<?php
 		}else{
 	  ?>
 		<input type="text" class="form-control" name="ovalue" id="tb-ovalue" value='<?=htmlspecialchars(option(get('opt_name')))?>'/>

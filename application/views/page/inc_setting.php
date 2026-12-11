@@ -63,7 +63,7 @@
 	            	</tr>
 	            	<tr>
 	            		<td><h6>Setting informasi</h6></td>
-	            		<td><h6><?=$a=date('d F Y H:i A', strtotime(option('informasi')))?></h6></td>
+	            		<td><h6><?=option('informasi')?></h6></td>
 	            		<td>
 	            			<button 
 	            				class="btn btn-sm btn-info" 
