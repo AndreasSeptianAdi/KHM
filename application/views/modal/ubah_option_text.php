@@ -11,7 +11,7 @@
 		<?php
 			if (get('opt_name') == 'informasi'){
 			?>
-			<input type="text" class="form-control" name="ovalue" id="tb-ovalue" value='<?=htmlspecialchars(option(get('opt_name')))?>'/>
+			<textarea class="form-control" name="ovalue" id="tb-ovalue"><?=htmlspecialchars(option(get('opt_name')))?></textarea>
 			<label for="tb-ovalue">Informasi</label>
 	  <?php	
 		}else if (get('opt_name') == 'queue_max'){
