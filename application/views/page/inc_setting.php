@@ -61,6 +61,20 @@
 						          data-bs-target="#ajax-modal">
 						          	<i class="ti ti-pencil"></i> EDIT</button></td>
 	            	</tr>
+	            	<tr>
+	            		<td><h6>Setting informasi</h6></td>
+	            		<td><h6><?=$a=date('d F Y H:i A', strtotime(option('informasi')))?></h6></td>
+	            		<td>
+	            			<button 
+	            				class="btn btn-sm btn-info" 
+	            				data-bs-toggle="modal" 
+						          data-modalsize="modal-xs"
+						          data-title="Ubah informasi di bawah beranda" 
+						          data-href="<?=base_url('adminmodal/ubah_option?opt_name=informasi')?>" 
+						          class="btn btn-sm btn-info ml-1" 
+						          data-bs-target="#ajax-modal">
+						          	<i class="ti ti-pencil"></i> EDIT</button></td>
+	            	</tr>
 	            	<?php /* ?>
 	            	<tr>
 	            		<td><h6>Group Open</h6></td>
