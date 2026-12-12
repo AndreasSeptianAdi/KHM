@@ -361,9 +361,6 @@ ul.social li a{
                 <td valign="middle" class="logo" style="text-align: center;">
                   <h1><img height="auto" src="<?=base_url('assets')?>/email_img/khm.png" style="display: block; height: auto; border: 0;" width="78"/></h1>
                 </td>
-                <td valign="middle" class="logo" style="text-align: center;">
-                  <h1><a href="#">KEDIRI HALF MARATHON 2027</a></h1>
-                </td>
               </tr>
             </table>
           </td>
