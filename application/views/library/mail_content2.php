@@ -106,7 +106,7 @@
                             <tr>
                               <td class="pad" style="padding-top:15px;width:100%;padding-right:0px;padding-left:0px;">
                                 <div align="center" class="alignment" style="line-height:10px">
-                                  <div style="max-width: 122px;"><img height="auto" src="<?=base_url('assets')?>/email_img/logo_khm.png" style="display: block; height: auto; border: 0; width: 100%;" width="68"/></div>
+                                  <div style="max-width: 122px;"><img height="auto" src="<?=base_url('assets')?>/email_img/khm.png" style="display: block; height: auto; border: 0; width: 100%;" width="68"/></div>
                                 </div>
                               </td>
                             </tr>
