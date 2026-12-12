@@ -128,7 +128,7 @@
                                                   <td valign="top" align="center" style="padding:0;Margin:0;width:560px">
                                                     <table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                       <tr style="border-collapse:collapse">
-                                                        <td align="center" style="padding:0;Margin:0;font-size:0px"><a href="https://viewstripo.email/" target="_blank" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#DDBF37;font-size:14px"><img src="https://khm27.kedirihalfmarathon.com/assets/images/logos/logo_khm.png" alt="KHM2027" title="KHM2027" width="179" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic"></a></td>
+                                                        <td align="center" style="padding:0;Margin:0;font-size:0px"><a href="https://viewstripo.email/" target="_blank" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:#DDBF37;font-size:14px"><img src="https://khm27.kedirihalfmarathon.com/assets/images/logos/khm.png" alt="KHM2027" title="KHM2027" width="179" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic"></a></td>
                                                       </tr>
                                                     </table></td>
                                                   </tr>

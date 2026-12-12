@@ -123,7 +123,7 @@
 														      <div class="col-4 right" aria-hidden="false">
 														        <!-- Visual / Hero - can be replaced with an event photo or map -->
 														        <div style="background-color:#fff;padding:18px;border-radius:12px;text-align:center">
-														          <img src="https://khm27.kedirihalfmarathon.com/assets/images/logos/logo_khm.png" alt="Running" style="width:100%;height:160px;object-fit: contain;border-radius:8px;margin-bottom:12px"/>
+														          <img src="https://khm27.kedirihalfmarathon.com/assets/images/logos/khm.png" alt="Running" style="width:100%;height:160px;object-fit: contain;border-radius:8px;margin-bottom:12px"/>
 														          <h3 style="margin:0 0 8px 0" class="text-dark">Tantang dirimu di</h3>
 														          <h4  style="margin:0 0 8px 0" class="text-dark">KEDIRI HALF MARATHON 2027</h4>
 														        </div>

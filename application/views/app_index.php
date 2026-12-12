@@ -12,7 +12,7 @@
     <meta name="handheldfriendly" content="true" />
     <meta name="MobileOptimized" content="width" />
     <link href="<?=base_url()?>/assets/plugins/sweet-alert/sweetalert.css" rel="stylesheet" >
-    <link rel="shortcut icon" type="image/png" href="<?=base_url()?>/assets/images/logos/logo_khm.png" />
+    <link rel="shortcut icon" type="image/png" href="<?=base_url()?>/assets/images/logos/khm.png" />
     <link rel="stylesheet" href="<?=base_url()?>/assets/libs/owl.carousel/dist/assets/owl.carousel.min.css">
     <link id="themeColors" rel="stylesheet" href="<?=base_url()?>/assets/css/style.css?v=1.8" />
     <link rel="stylesheet" href="<?=base_url()?>/assets/css/khm-softred-2027.css?v=1.0" />
@@ -43,7 +43,7 @@
 
   <body data-bs-theme="light">
     <div class="preloader">
-      <img src="<?=base_url('assets')?>/images/logos/logo_khm.png" alt="loader" class="lds-ripple img-fluid" />
+      <img src="<?=base_url('assets')?>/images/logos/khm.png" alt="loader" class="lds-ripple img-fluid" />
     </div>
 
     <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin3" data-sidebartype="mini-sidebar" data-sidebar-position="fixed" data-header-position="fixed">
@@ -274,7 +274,7 @@
                     <a class="nav-link pe-0" href="javascript:void(0)" id="drop1" data-bs-toggle="dropdown" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <div class="user-profile-img">
-                          <img src="<?=base_url('assets')?>/images/profile/logo_khm.png?v=1" class="rounded-circle" width="35" height="35" alt="" />
+                          <img src="<?=base_url('assets')?>/images/profile/khm.png?v=1" class="rounded-circle" width="35" height="35" alt="" />
                         </div>
                       </div>
                     </a>
@@ -284,7 +284,7 @@
                           <h5 class="mb-0 fs-5 fw-semibold text-light">User Profile</h5>
                         </div>
                         <div class="d-flex align-items-center py-9 mx-7 border-bottom">
-                          <img src="<?=base_url('assets')?>/images/profile/logo_khm.png" class="rounded-circle" width="80" height="80" alt="" />
+                          <img src="<?=base_url('assets')?>/images/profile/khm.png" class="rounded-circle" width="80" height="80" alt="" />
                           <div class="ms-3">
                             <h5 class="mb-1 fs-3 text-light"><?=$this->session->userdata('user_email');?></h5>
                             <span class="mb-1 d-block text-light"><?=$this->session->userdata('user_join');?></span>
