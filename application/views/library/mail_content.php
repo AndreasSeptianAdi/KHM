@@ -356,7 +356,7 @@ ul.social li a{
       <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
         <tr>
           <td valign="middle" class="logo" style="text-align: center;">
-            <center><img height="auto" src="<?=base_url('assets')?>/email_img/khm.png" style="display: block; height: auto; border: 0;" width="150;margin-top: 40px;"/></center>
+            <center><img height="auto" src="<?=base_url('assets')?>/email_img/khm.png" style="display: block; height: auto; border: 0;margin-top: 40px;" width="150"/></center>
           </td>
         </tr>
         <tr>
