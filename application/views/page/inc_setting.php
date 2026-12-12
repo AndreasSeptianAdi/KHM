@@ -75,6 +75,40 @@
 						          data-bs-target="#ajax-modal">
 						          	<i class="ti ti-pencil"></i> EDIT</button></td>
 	            	</tr>
+	            	<tr>
+	            		<td>
+	            			<h6>Ukuran Kaos</h6>
+	            			<small class="text-muted d-block">Option: <b>size_chart</b></small>
+	            		</td>
+	            		<td>
+	            			<?php $size_chart = option('size_chart'); ?>
+	            			<img id="preview-size_chart" src="<?=($size_chart ? base_url('assets/images/'.rawurlencode($size_chart)) : '')?>" alt="Size Chart" style="max-width:200px;max-height:120px;<?=(!$size_chart ? 'display:none;' : '')?>">
+	            			<span id="empty-size_chart" class="text-muted" <?=($size_chart ? 'style="display:none;"' : '')?>>Belum ada gambar</span>
+	            		</td>
+	            		<td>
+	            			<input type="file" id="file-size_chart" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+	            			<button type="button" class="btn btn-sm btn-info" onclick="uploadChartImage('size_chart', 'file-size_chart')">
+	            				<i class="ti ti-upload"></i> UPLOAD
+	            			</button>
+	            		</td>
+	            	</tr>
+	            	<tr>
+	            		<td>
+	            			<h6>Finish Tee</h6>
+	            			<small class="text-muted d-block">Option: <b>finish_tee</b></small>
+	            		</td>
+	            		<td>
+	            			<?php $finish_tee = option('finish_tee'); ?>
+	            			<img id="preview-finish_tee" src="<?=($finish_tee ? base_url('assets/images/'.rawurlencode($finish_tee)) : '')?>" alt="Finish Tee" style="max-width:200px;max-height:120px;<?=(!$finish_tee ? 'display:none;' : '')?>">
+	            			<span id="empty-finish_tee" class="text-muted" <?=($finish_tee ? 'style="display:none;"' : '')?>>Belum ada gambar</span>
+	            		</td>
+	            		<td>
+	            			<input type="file" id="file-finish_tee" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+	            			<button type="button" class="btn btn-sm btn-info" onclick="uploadChartImage('finish_tee', 'file-finish_tee')">
+	            				<i class="ti ti-upload"></i> UPLOAD
+	            			</button>
+	            		</td>
+	            	</tr>
 	            	<?php /* ?>
 	            	<tr>
 	            		<td><h6>Group Open</h6></td>
@@ -192,5 +226,52 @@
 
 	    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 	  });
+
+	  function uploadChartImage(optionName, inputId) {
+	    var input = document.getElementById(inputId);
+
+	    input.onchange = function() {
+	      if (!input.files.length) return;
+
+	      var formData = new FormData();
+	      formData.append('opt_name', optionName);
+	      formData.append('image', input.files[0]);
+
+	      $('body').loading();
+	      $.ajax({
+	        url: '<?=base_url('admindata/upload_chart_image')?>',
+	        type: 'post',
+	        dataType: 'json',
+	        processData: false,
+	        contentType: false,
+	        data: formData
+	      })
+	      .done(function(data) {
+	        Swal.fire({
+	          title: data.heading || (data.status ? 'Berhasil' : 'Gagal'),
+	          text: data.message,
+	          icon: data.type || (data.status ? 'success' : 'error')
+	        });
+
+	        if (data.status) {
+	          var preview = document.getElementById('preview-' + optionName);
+	          var empty = document.getElementById('empty-' + optionName);
+	          preview.src = data.url + '?v=' + Date.now();
+	          preview.style.display = '';
+	          empty.style.display = 'none';
+	        }
+	      })
+	      .fail(function() {
+	        Swal.fire('Gagal', 'Upload gambar gagal.', 'error');
+	      })
+	      .always(function() {
+	        $('body').loading('stop');
+	        input.value = '';
+	        input.onchange = null;
+	      });
+	    };
+
+	    input.click();
+	  }
 	</script>
 </div>

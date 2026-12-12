@@ -40,6 +40,73 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function upload_chart_image($value='')
+	{
+		$allowed_options = ['size_chart', 'finish_tee'];
+		$opt = post('opt_name');
+
+		if (!in_array($opt, $allowed_options, true)) {
+			return [
+				'status' => false,
+				'type' => 'error',
+				'message' => 'Option upload tidak valid.'
+			];
+		}
+
+		if (empty($_FILES['image']['name'])) {
+			return [
+				'status' => false,
+				'type' => 'error',
+				'message' => 'Pilih file gambar terlebih dahulu.'
+			];
+		}
+
+		$this->load->library('upload');
+		$config = [
+			'upload_path' => FCPATH.'assets/images/',
+			'allowed_types' => 'jpg|jpeg|png|gif|webp',
+			'max_size' => 5120,
+			'encrypt_name' => true,
+			'remove_spaces' => true
+		];
+		$this->upload->initialize($config);
+
+		if (!$this->upload->do_upload('image')) {
+			return [
+				'status' => false,
+				'type' => 'error',
+				'message' => strip_tags($this->upload->display_errors('', ''))
+			];
+		}
+
+		$upload = $this->upload->data();
+		$filename = $upload['file_name'];
+		$old = option($opt);
+
+		$get = $this->db->get_where('master_options', ['option_name' => $opt]);
+		if ($get->num_rows() == 1) {
+			$this->db->where('option_name', $opt);
+			$this->db->update('master_options', ['option_value' => $filename]);
+		} else {
+			$this->db->insert('master_options', ['option_name' => $opt, 'option_value' => $filename]);
+		}
+
+		if ($old) {
+			$old_filename = basename($old);
+			$old_path = FCPATH.'assets/images/'.$old_filename;
+			if ($old_filename !== $filename && is_file($old_path)) {
+				@unlink($old_path);
+			}
+		}
+
+		return [
+			'status' => true,
+			'type' => 'success',
+			'message' => 'Gambar berhasil diupload.',
+			'url' => base_url('assets/images/'.$filename)
+		];
+	}
+
 	public function ubah_kaos($value='')
 	{
 		$kaos = post('kaos');

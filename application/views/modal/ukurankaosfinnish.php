@@ -1,1 +1,1 @@
-<img src="<?=base_url('assets/images/finish_tee.jpeg')?>" class="mt-3" width="100%">
+<img src="<?=base_url('assets/images/').option('finish_tee')?>" class="mt-3" width="100%">
